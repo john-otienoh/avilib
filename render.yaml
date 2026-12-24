@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: avilib
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    preDeployCommand: "./migrate.sh"
+    startCommand: "uv run gunicorn avilib.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATABASE_URL
+        sync: false  
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: ALLOWED_HOSTS
+        value: ".onrender.com"  # Replace with your actual Render domain once you have it
+      - key: WEB_CONCURRENCY
+        value: "4"

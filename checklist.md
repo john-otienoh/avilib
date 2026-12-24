@@ -218,3 +218,5 @@ The book also sets up uWSGI, NGINX and Daphne. Skip them here: Render handles th
 - [ ] README: what you did differently from the book, and why
 - [ ] State on the site that it is not an official safety publication
 - [ ] Tag `v1.0`
+
+

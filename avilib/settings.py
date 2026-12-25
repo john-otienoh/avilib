@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
     # Local
     "accounts.apps.AccountsConfig",
+    "lessons.apps.LessonsConfig"
 ]
 
 MIDDLEWARE = [

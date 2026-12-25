@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }} — AviLib{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="post-detail">
+        <header class="detail-header">
+            <div class="detail-meta">
+                <span class="status-badge status-{{ post.status }}">{{ post.get_status_display }}</span>
+                <time datetime="{{ post.publish|date:'c' }}">{{ post.publish|date:'F j, Y' }}</time>
+                <span class="meta-sep">·</span>
+                <span class="author">{{ post.author.get_full_name|default:post.author }}</span>
+            </div>
+            <h1 class="detail-title">{{ post.title }}</h1>
+        </header>
+
+        <div class="detail-body">
+            {{ post.body|linebreaks }}
+        </div>
+
+        <footer class="detail-footer">
+            <a href="{% url 'lessons:lesson_list' %}" class="back-link">← All reports</a>
+        </footer>
+    </article>
+</div>
+{% endblock %}

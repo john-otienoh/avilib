@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}AviLib{% endblock %}</title>
+    <title>{% block title %}AviLib — Aviation Publishing{% endblock %}</title>
+    {% block canonical_url %}{% endblock %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,12 +13,12 @@
 <body>
     <header class="site-header">
         <div class="container nav-container">
-            <a href="{% url 'lessons:lesson_list' %}" class="brand">
+            <a href="{% url 'publishing:article_list' %}" class="brand">
                 <span class="brand-icon">✈</span>
                 <span class="brand-text">AviLib</span>
             </a>
             <nav class="main-nav">
-                <a href="{% url 'lessons:lesson_list' %}" class="nav-link">Reports</a>
+                <a href="{% url 'publishing:article_list' %}" class="nav-link">Articles</a>
                 <a href="{% url 'admin:index' %}" class="nav-link">Admin</a>
             </nav>
         </div>
@@ -29,7 +30,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <p>AviLib — Aviation Safety Knowledge Base</p>
+            <p>AviLib — Aviation reporting, analysis and ideas</p>
         </div>
     </footer>
 </body>

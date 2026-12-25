@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from avilib!")
+"""AviLib aviation publishing platform package."""
